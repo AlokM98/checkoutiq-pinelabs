@@ -3,6 +3,13 @@ CheckoutIQ — FastAPI Backend
 Run: uvicorn backend.main:app --reload --port 8000
 """
 
+# ✅ Configure sys.path for Render deployment (when root is ./backend)
+# Must be FIRST import before any other imports from backend package
+try:
+    from . import path_config
+except ImportError:
+    import path_config
+
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, BackgroundTasks, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
